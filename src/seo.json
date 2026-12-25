@@ -1,0 +1,34 @@
+{
+  "site": "https://www.xride-labs.in",
+  "name": "XRide Labs",
+  "routes": {
+    "/": {
+      "title": "XRide Labs — Software for the ride, not the desk",
+      "description": "XRide Labs is a small, rider-led product studio in India. We build Revvie: group rides, live tracking, SOS and clubs in one app for motorcyclists."
+    },
+    "/about": {
+      "title": "About — XRide Labs",
+      "description": "Why XRide Labs exists, what we are building with Revvie, and where the company stands today."
+    },
+    "/notes": {
+      "title": "Notes — XRide Labs",
+      "description": "Notes from the XRide Labs team: announcements and the thinking behind what we build for riders."
+    },
+    "/contact": {
+      "title": "Contact — XRide Labs",
+      "description": "Write to XRide Labs at hello@xride-labs.in. Support, refunds, press and partnerships. We reply within 1–2 business days."
+    },
+    "/privacy": {
+      "title": "Privacy Policy — XRide Labs",
+      "description": "How XRide Labs collects, uses, stores and protects your personal information."
+    },
+    "/terms": {
+      "title": "Terms & Conditions — XRide Labs",
+      "description": "The terms that apply when you use XRide Labs apps, websites and services."
+    },
+    "/refund": {
+      "title": "Refund Policy — XRide Labs",
+      "description": "How refunds work for subscriptions and purchases on XRide Labs products."
+    }
+  }
+}

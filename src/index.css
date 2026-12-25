@@ -1,259 +1,306 @@
+@import "@fontsource-variable/hubot-sans/wdth.css";
+@import "@fontsource-variable/mona-sans/wght.css";
 @import "tailwindcss";
 
+/* XRide Labs — "Milestone" system. Tokens are documented in DESIGN.md. */
+
 @theme {
-    --color-accent: var(--accent-red);
-    --color-border: var(--border);
-    --color-primary: var(--text);
-    --color-surface-card: var(--bg-card);
+  --color-chalk: #f2f2ed;
+  --color-stone: #ffffff;
+  --color-ink: #141412;
+  --color-ink-soft: #4b4b45;
+  --color-ink-faint: #64645d;
+  --color-rule: #cfcfc6;
+  --color-cap: #f5c200;
+  --color-cap-deep: #dcae00;
+  --color-asphalt: #1b1c1a;
+  --color-asphalt-line: #3a3b37;
+  --color-asphalt-text: #b4b5ad;
+
+  --font-display: "Hubot Sans Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 7.4vw, 6rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(2.1rem, 4.6vw, 4rem);
+  --text-title--line-height: 0.98;
+  --text-heading: clamp(1.6rem, 2.6vw, 2.25rem);
+  --text-heading--line-height: 1.05;
+  --text-lede: clamp(1.15rem, 1.5vw, 1.375rem);
+  --text-lede--line-height: 1.5;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ─────────── CSS VARIABLES ─────────── */
-:root {
-    --bg: #0a0a0a;
-    --bg-card: #111111;
-    --accent-red: #FF2D2D;
-    --accent-teal: #00FFD1;
-    --text: #FFFFFF;
-    --text-muted: #606060;
-    --border: #1e1e1e;
-    --footer-bg: #140000;
-    --glow-red: 0 0 24px rgba(255, 45, 45, 0.5);
-    --glow-teal: 0 0 24px rgba(0, 255, 209, 0.5);
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-    --section-gutter: clamp(1.5rem, 3.8vw, 6.8rem);
-    --section-space: clamp(6rem, 10vw, 10rem);
-    --section-space-lg: clamp(7.25rem, 13vw, 12.5rem);
-    --section-gap: clamp(1.5rem, 2.8vw, 3rem);
-    --content-max: 90rem;
-    --content-wide: 84rem;
-    --content-reading: 72ch;
-}
+@layer base {
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 1.5rem;
+  }
 
-/* ─────────── RESETS ─────────── */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
     margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: auto;
-    overflow-x: hidden;
-}
-
-html.lenis,
-html.lenis body {
-    height: auto;
-}
-
-.lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 430;
     line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
+    font-variant-numeric: tabular-nums;
+  }
 
-body.page-loading {
-    opacity: 1;
-}
+  ::selection {
+    background: var(--color-cap);
+    color: var(--color-ink);
+  }
 
-::selection {
-    background: var(--accent-red);
-    color: #fff;
-}
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
 
-a {
+  .on-asphalt :focus-visible {
+    outline-color: var(--color-cap);
+  }
+
+  a {
     color: inherit;
-    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-/* ─────────── SCROLLBAR ─────────── */
-::-webkit-scrollbar {
-    width: 4px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--accent-red);
-    border-radius: 2px;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-/* ─────────── FONT UTILITIES ─────────── */
-.ff-display {
+@layer components {
+  /* Display voice: Hubot Sans, wide. */
+  .type-display {
     font-family: var(--font-display);
-}
+    font-stretch: 108%;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+  }
 
-.ff-heading {
+  @media (min-width: 48rem) {
+    .type-display {
+      font-stretch: 125%;
+    }
+  }
+
+  .type-wide {
     font-family: var(--font-display);
-}
+    font-stretch: 118%;
+    font-weight: 720;
+    letter-spacing: -0.01em;
+  }
 
-.ff-body {
-    font-family: var(--font-body);
-}
-
-/* ─────────── NOISE OVERLAY ─────────── */
-.noise-overlay::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    opacity: 0.03;
-    pointer-events: none;
-    z-index: 9999;
-}
-
-/* ─────────── HERO GRID LINES (GRAPH PAPER) ─────────── */
-.hero-grid {
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-}
-
-
-/* ─────────── UTILITIES ─────────── */
-.hide-before-gsap {
-    visibility: hidden;
-}
-
-.max-w-reading {
-    max-width: var(--content-reading);
-}
-
-.section-shell {
-    width: 100%;
-    padding-inline: var(--section-gutter);
-}
-
-.section-inner {
-    width: min(100%, var(--content-max));
-    margin-inline: auto;
-}
-
-.section-inner-wide {
-    width: min(100%, var(--content-wide));
-    margin-inline: auto;
-}
-
-.section-space {
-    padding-block: var(--section-space);
-}
-
-.section-space-lg {
-    padding-block: var(--section-space-lg);
-}
-
-.section-header {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1.25rem, 2.2vw, 2.1rem);
-}
-
-.section-kicker {
-    font-family: var(--font-body);
-    font-size: clamp(0.72rem, 0.2vw + 0.68rem, 0.84rem);
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    line-height: 1.2;
+  /* Small set labels for metadata (dates, status). Not used above headings. */
+  .type-meta {
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 650;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.54);
-}
+  }
 
-.section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.6rem, 6vw, 6.8rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-}
-
-.section-copy {
-    font-family: var(--font-body);
-    font-size: clamp(1rem, 0.4vw + 0.95rem, 1.25rem);
-    line-height: 1.84;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.page-shell {
-    width: min(100%, 80rem);
+  .shell {
+    width: 100%;
+    max-width: 84rem;
     margin-inline: auto;
-    padding-inline: var(--section-gutter);
-    padding-top: clamp(7.5rem, 12vw, 10.5rem);
-    padding-bottom: clamp(5.5rem, 10vw, 8.75rem);
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  /* Content that follows a PageHeader band needs less air above it. */
+  .section-follow {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  /* Text link with a heavy offset underline. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: currentColor;
+    transition: text-decoration-color 180ms var(--ease-out-expo),
+      text-underline-offset 180ms var(--ease-out-expo);
+  }
+
+  .link:hover {
+    text-underline-offset: 0.32em;
+  }
+
+  .link-quiet {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 180ms var(--ease-out-expo);
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Prose for long-form pages (about, legal, notes). */
+  .prose-xr {
+    max-width: 68ch;
+    color: var(--color-ink-soft);
+  }
+
+  .prose-xr > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-xr strong {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+
+  .prose-xr a {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose-xr ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .prose-xr li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+
+  .prose-xr li + li {
+    margin-top: 0.55em;
+  }
+
+  .prose-xr li::before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.62em;
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 0.3em 0.3em 0 0;
+    background: var(--color-cap);
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
 }
 
-.motion-layer {
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    will-change: transform, opacity;
+/* ── Hero: the milestone ─────────────────────────────────────────── */
+
+.stone {
+  --arch: clamp(9rem, 22vw, 17rem);
+  border: 2px solid var(--color-ink);
+  border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0;
+  overflow: hidden;
+  background: var(--color-stone);
 }
 
-.surface-panel {
-    background: rgba(17, 17, 17, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+.stone-cap {
+  background: var(--color-cap);
+  border-bottom: 2px solid var(--color-ink);
+  padding-top: calc(var(--arch) * 0.52);
 }
 
-/* ─────────── ITALIC LETTER ─────────── */
-em.letter {
-    font-style: italic;
-    font-family: var(--font-display);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .stone {
+    animation: stone-rise 1100ms var(--ease-out-expo) both;
+  }
 
-/* ─────────── DIAGONAL HATCHING ─────────── */
-.hatching {
-    background-image: repeating-linear-gradient(45deg,
-            rgba(255, 255, 255, 0.05) 0px,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px,
-            transparent 12px);
-}
+  .stone-line {
+    animation: line-up 900ms var(--ease-out-expo) both;
+    animation-delay: calc(260ms + var(--i, 0) * 90ms);
+  }
 
-/* ─────────── BELIEFS MOBILE SNAP SCROLL ─────────── */
-@media (max-width: 767px) {
-    .beliefs-snap-scroll {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+  .stone-face {
+    animation: fade-in 700ms var(--ease-out-expo) 620ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .sheet-row {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
     }
+  }
+}
 
-    .beliefs-snap-scroll::-webkit-scrollbar {
-        display: none;
-    }
+.stone-line {
+  display: block;
+}
 
-    .beliefs-snap-card {
-        scroll-snap-align: center;
-        flex-shrink: 0;
-        width: 85vw !important;
-        min-width: 85vw;
-    }
+.stone-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+@keyframes stone-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Route-sheet rows draw their top rule as they enter. */
+.sheet-row {
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 0;
+}
+
+@keyframes rule-draw {
+  from {
+    background-size: 0% 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
 }
