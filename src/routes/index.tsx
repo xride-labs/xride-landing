@@ -35,7 +35,7 @@ function HomePage() {
                 <span key={line} className="stone-line-mask">
                   <span className="stone-line" style={{ "--i": i } as CSSProperties}>
                     {line}
-                  </span>
+                  </span>{" "}
                 </span>
               ))}
             </h1>
